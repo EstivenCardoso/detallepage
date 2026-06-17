@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Para Alison Mishell ✨</title>
+<title>Para Yesi ✨</title>
 <link href="https://fonts.googleapis.com/css2?family=Marck+Script&display=swap" rel="stylesheet" />
 
 <style>
@@ -31,7 +31,7 @@ body {
   align-items: center;
   justify-content: center;
   flex-direction: column;
-  min-height: 100svh; /* FIX móvil */
+  min-height: 100svh;
   padding: 20px 10px 40px;
   font-family: "Segoe UI", sans-serif;
   overflow-x: hidden;
@@ -256,50 +256,43 @@ body {
 /* -------- FIX RESPONSIVE REAL -------- */
 
 @media screen and (max-width: 450px) {
-
   #game-container h1 {
     font-size: 2rem;
     padding: 0 15px;
   }
-
-  .container,
-  .envelope {
+  .container, .envelope {
     width: 92vw;
     max-width: 360px;
   }
-
   .envelope::before {
     border-right: 46vw solid transparent;
     border-left: 46vw solid transparent;
     border-top: 140px solid var(--envelope-tab);
   }
-
   .letter {
     width: 88%;
     left: 6%;
   }
-
   .letter.opened {
     transform: translateY(-120px);
   }
 }
-
 </style>
 </head>
 
 <body>
 
 <div id="game-container">
-  <h1>Oye y si empezamos a crear nuestro propio recuerdo bonito desde hoy, ¿te animas?</h1>
+  <h1>¿Sabías que eres una de las personas más importantes y geniales de mi vida? ✨</h1>
   <div class="buttons">
-    <button id="btn-yes" class="btn">¡SÍ! ❤️</button>
-    <button id="btn-no" class="btn">No</button>
+    <button id="btn-yes" class="btn">¡Obvio que sí! 💖</button>
+    <button id="btn-no" class="btn">¿Ah si? 🥺</button>
   </div>
 </div>
 
 <div id="letter-container">
   <h1 style="font-size: 35px; margin-bottom: 30px; text-align: center; font-family: 'Marck Script', cursive;">
-    ¡Sabía que dirías que sí! ✨
+    ¡Te ganaste una cartita! 💌
   </h1>
 
   <div class="container">
@@ -311,28 +304,27 @@ body {
 
         <div class="letter">
           <div class="text">
-            <strong style="font-size: 1.2rem; margin-bottom: 10px;">¡Hola Alison Mishell!</strong>
+            <strong style="font-size: 1.3rem; margin-bottom: 10px;">¡Hola, Yesi! ✨</strong>
 
             <p style="margin-bottom: 10px;">
-              Me encanta cada momento que pasamos hablando y la forma en la que te voy conociendo. ✨
+              Quería darte una sorpresa para recordarte lo mucho que valoro tu amistad. De verdad, qué suerte tenerte en mi vida.
             </p>
 
             <p style="margin-bottom: 10px">
-              Eres una persona hermosa, pero lo que más me fascina de ti es lo
-              <b>dedicada, estudiosa y trabajadora</b> que eres.
+              Me encanta reír contigo, escucharte y compartir momentos. Admiro un montón lo 
+              <b>alegre, auténtica, buena amiga y muy hermosa</b> que eres siempre.
             </p>
 
             <p style="margin-bottom: 10px">
-              Me haría mucha ilusión pasar un rato contigo fuera de las pantallas
-              y quiero que sepas que siempre estaré aquí para apoyarte.
+              Gracias por estar ahí, por tus buenas vibras y por ser simplemente tú. ¡Esta amistad vale oro!
             </p>
 
-            <p style="font-weight: bold; color: #ff477e;">
-              ¿Qué dices? ✨🌹
+            <p style="font-weight: bold; color: #ff477e; margin-bottom: 10px;">
+              ¿Te puedo confesar algo? Tu sonrisa es la más bonita que he visto...
             </p>
 
             <a href="https://m.me/estiven.cardoso.98" target="_blank" class="messenger-btn">
-              Responder en Messenger 💬
+              ¡Dime en Messenger! 💬
             </a>
 
           </div>
@@ -351,6 +343,7 @@ const letterContainer = document.getElementById("letter-container");
 const envelopeWrapper = document.querySelector(".envelope-wrapper");
 const letter = document.querySelector(".letter");
 
+// El botón "No" huye si se le pasa el mouse
 btnNo.addEventListener("mouseover", () => {
   const x = Math.random() * (window.innerWidth - btnNo.offsetWidth);
   const y = Math.random() * (window.innerHeight - btnNo.offsetHeight);
@@ -359,6 +352,7 @@ btnNo.addEventListener("mouseover", () => {
   btnNo.style.top = y + "px";
 });
 
+// Al darle "Sí" pasa a la carta
 btnYes.addEventListener("click", () => {
   gameContainer.style.opacity = "0";
   setInterval(createHeart, 300);
@@ -369,6 +363,7 @@ btnYes.addEventListener("click", () => {
   }, 500);
 });
 
+// Abrir/Cerrar el sobre
 document.addEventListener("click", (e) => {
   if (e.target.closest(".heart") || e.target.closest(".envelope")) {
     if (!envelopeWrapper.classList.contains("flap")) {
@@ -395,4 +390,3 @@ function createHeart() {
 
 </body>
 </html>
-
